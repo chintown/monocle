@@ -392,14 +392,13 @@ function refreshGlobalMetric() {
 // http://ryanve.com/lab/dimensions/
 
 function bindScrollEvent() {
-    if (CONF_DELAY_COLLAPSED < 0) {
-        return;
-    }
     window.addEventListener('scroll', function(){
         dom('#' + PREFIX + 'magnifier').style.display = 'none';
         
-        expandViewport();
-        delayedCollapseViewport();
+        if (CONF_DELAY_COLLAPSED >= 0) {
+            expandViewport();
+            delayedCollapseViewport();
+        }
 
         trackLastScrollPosition();
         scrollByWindow(window.scrollY);
